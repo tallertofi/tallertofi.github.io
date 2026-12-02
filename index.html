@@ -131,6 +131,12 @@ section{padding:5.5rem 0}
 .circular{margin-top:1.6rem;padding-top:1.4rem;border-top:2px solid var(--tinta)}
 @media (max-width:820px){.piloto .envoltura{grid-template-columns:1fr}}
 
+.galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.4rem}
+.galeria figure{margin:0}
+.galeria img{width:100%;aspect-ratio:4/3;object-fit:cover;border:2px solid var(--tinta);border-radius:8px}
+.galeria figcaption{font-size:.95rem;color:var(--tinta-suave);margin-top:.4rem}
+@media (max-width:820px){.galeria{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.galeria{grid-template-columns:1fr}}
 /* Proceso, que sí es una secuencia */
 .pasos{list-style:none;margin:3rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:paso}
 .pasos li{counter-increment:paso;padding:0 1.5rem 0 0;position:relative}
@@ -199,6 +205,7 @@ footer li{margin-bottom:.35rem}
       <li><a href="#tosco-fino">El mueble</a></li>
       <li><a href="#catalogo">Catálogo</a></li>
       <li><a href="#piloto">En uso</a></li>
+      <li><a href="#fotos">Fotos</a></li>
       <li><a href="#proceso">Cómo trabajamos</a></li>
       <li><a class="boton lleno" href="#cotizar">Cotizar</a></li>
     </ul>
@@ -294,7 +301,7 @@ footer li{margin-bottom:.35rem}
   <section id="piloto" class="piloto">
     <div class="envoltura">
       <figure class="foto" data-pendiente="Foto del set instalado en el local (guardar como img/piloto.jpg)">
-        <img src="img/piloto.jpg" alt="Set de mesa y bancas TOFI en uso en un local gastronómico de Valdivia" onerror="this.parentElement.classList.add('vacia')">
+        <img src="img/piloto.jpg" alt="Mesa y banca con respaldo TOFI instaladas en Restaurante 75, Valdivia" onerror="this.parentElement.classList.add('vacia')">
       </figure>
       <div>
         <h2>Ya está instalado.</h2>
@@ -303,6 +310,20 @@ footer li{margin-bottom:.35rem}
         <div class="circular">
           <p><strong>Nada se bota.</strong> Los despuntes de cada corte se vuelven refuerzos y tacos de la misma estructura, o tablas de picoteo para los locales. El aserrín y la viruta se guardan para compostaje.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fotos" style="padding-top:0">
+    <div class="envoltura">
+      <h2>En el local</h2>
+      <div class="galeria">
+        <figure><img src="img/en-uso-mesa.jpg" alt="Una comida servida en Restaurante 75" loading="lazy"><figcaption>Almuerzo en Restaurante 75</figcaption></figure>
+        <figure><img src="img/en-uso-cervezas.jpg" alt="Vasos de cerveza de Restaurante 75 sobre una mesa TOFI" loading="lazy"><figcaption>Cervezas sobre cubierta de 2×8″</figcaption></figure>
+        <figure><img src="img/detalle-pernos.jpg" alt="Pata de mesa TOFI con pernos coche a la vista y copas sobre la cubierta" loading="lazy"><figcaption>Pernos coche a la vista, reapretables</figcaption></figure>
+        <figure><img src="img/mesas-acabados.jpg" alt="Tres mesas TOFI con distintos acabados en un mismo local" loading="lazy"><figcaption>Tres mesas, tres acabados</figcaption></figure>
+        <figure><img src="img/detalle-mesa.jpg" alt="Esquina de mesa TOFI con canto redondeado y perno" loading="lazy"><figcaption>Canto redondeado sobre pino de 2×8″</figcaption></figure>
+        <figure><img src="img/prototipos-2024.jpg" alt="Primeros prototipos TOFI en pino natural, octubre de 2024" loading="lazy"><figcaption>Primeros prototipos, octubre de 2024</figcaption></figure>
       </div>
     </div>
   </section>
@@ -420,17 +441,17 @@ const PRODUCTOS = [
     unidad:"set", detalle:"Una mesa y dos bancas",
     texto:"La combinación completa para un puesto de cuatro a seis personas. Mesa y bancas comparten escuadría y acabado, y salen más convenientes que por separado.",
     medidas:[["Mesa","120 × 70 cm, alto 75 cm"],["Bancas","120 × 35 cm, alto 44 cm"]],
-    dibujo:"set" },
+    dibujo:"set", foto:"img/set.jpg", alt:"Mesa TOFI con banca sin respaldo al frente y banca con respaldo detrás, en un local de Valdivia" },
   { id:"setr",  codigo:"TOFI-SET-01R",  nombre:"Set con respaldo", precio:1150000,
     unidad:"set", detalle:"Una mesa y dos bancas con respaldo",
     texto:"El mismo set, con bancas de respaldo para sobremesas largas. El respaldo exige bastante más trabajo de corte y ajuste, y eso se refleja en el precio.",
     medidas:[["Mesa","120 × 70 cm, alto 75 cm"],["Bancas","120 × 50 cm, asiento a 44 cm"]],
-    dibujo:"setr" },
+    dibujo:"setr", foto:"img/set-respaldo.jpg", alt:"Mesa TOFI teñida con banca de respaldo, en un local de Valdivia" },
   { id:"mesa",  codigo:"TOFI-MESA-02",  nombre:"Mesa", precio:540000,
     unidad:"mesa", detalle:"Cubierta de 2×8″",
     texto:"Cubierta de tablones de 2×8″ sobre patas y travesaño apernados. Pesada a propósito, para que no se mueva con cada codo apoyado.",
     medidas:[["Largo","120 cm"],["Ancho","70 cm"],["Alto","75 cm"]],
-    dibujo:"mesa", foto:"img/detalle-mesa.jpg", alt:"Esquina de una mesa TOFI con perno coche a la vista y canto redondeado" },
+    dibujo:"mesa", foto:"img/mesa.jpg", alt:"Mesa TOFI vista de lado, con patas de 2×6″ y pernos coche a la vista" },
   { id:"bancas",codigo:"TOFI-BANCA-03", nombre:"Par de bancas", precio:430000,
     unidad:"par", detalle:"Dos bancas",
     texto:"Asiento de 2×8″ y estructura de 2×6″. Sirven con nuestras mesas o para sumar puestos a mesas que ya tienes.",
@@ -440,7 +461,7 @@ const PRODUCTOS = [
     unidad:"par", detalle:"Dos bancas con respaldo",
     texto:"Asiento más profundo y respaldo apernado a la estructura. Para quinchos, terrazas techadas y locales donde la gente se queda.",
     medidas:[["Largo","120 cm"],["Profundidad","50 cm"],["Alto de asiento","44 cm"]],
-    dibujo:"bancar" },
+    dibujo:"bancar", foto:"img/banca-respaldo.jpg", alt:"Banca TOFI con respaldo de dos tablas, apernada a la estructura" },
   { id:"barra", codigo:"TOFI-BARRA-04", nombre:"Barra o mesón a medida", precio:null,
     unidad:"barra", detalle:"Precio según medidas",
     texto:"Barras de servicio, mesones altos para estar de pie o mesones de degustación. Se diseñan para tu espacio y se cotizan con medidas en mano.",
