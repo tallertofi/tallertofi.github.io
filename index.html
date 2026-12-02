@@ -134,8 +134,10 @@ section{padding:5.5rem 0}
 .galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.4rem}
 .galeria figure{margin:0}
 .galeria img{width:100%;aspect-ratio:4/3;object-fit:cover;border:2px solid var(--tinta);border-radius:8px}
+.galeria .alto{grid-row:span 2;display:flex;flex-direction:column}
+.galeria .alto img{aspect-ratio:auto;flex:1;min-height:0;height:100%;object-position:50% 20%}
 .galeria figcaption{font-size:.95rem;color:var(--tinta-suave);margin-top:.4rem}
-@media (max-width:820px){.galeria{grid-template-columns:1fr 1fr}}
+@media (max-width:820px){.galeria{grid-template-columns:1fr 1fr}.galeria .alto{grid-row:auto}.galeria .alto img{aspect-ratio:3/4}}
 @media (max-width:480px){.galeria{grid-template-columns:1fr}}
 /* Proceso, que sí es una secuencia */
 .pasos{list-style:none;margin:3rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:paso}
@@ -316,13 +318,15 @@ footer li{margin-bottom:.35rem}
 
   <section id="fotos" style="padding-top:0">
     <div class="envoltura">
-      <h2>En el local</h2>
+      <h2>Del taller al local</h2>
       <div class="galeria">
+        <figure class="alto"><img src="img/taller-mesa-2024.jpg" alt="Mesa TOFI en pino natural con incrustaciones en la cubierta, recién terminada en el taller" loading="lazy"><figcaption>Recién terminada en el taller, agosto de 2024</figcaption></figure>
         <figure><img src="img/en-uso-mesa.jpg" alt="Una comida servida en Restaurante 75" loading="lazy"><figcaption>Almuerzo en Restaurante 75</figcaption></figure>
         <figure><img src="img/en-uso-cervezas.jpg" alt="Vasos de cerveza de Restaurante 75 sobre una mesa TOFI" loading="lazy"><figcaption>Cervezas sobre cubierta de 2×8″</figcaption></figure>
         <figure><img src="img/detalle-pernos.jpg" alt="Pata de mesa TOFI con pernos coche a la vista y copas sobre la cubierta" loading="lazy"><figcaption>Pernos coche a la vista, reapretables</figcaption></figure>
         <figure><img src="img/mesas-acabados.jpg" alt="Tres mesas TOFI con distintos acabados en un mismo local" loading="lazy"><figcaption>Tres mesas, tres acabados</figcaption></figure>
         <figure><img src="img/detalle-mesa.jpg" alt="Esquina de mesa TOFI con canto redondeado y perno" loading="lazy"><figcaption>Canto redondeado sobre pino de 2×8″</figcaption></figure>
+        <figure><img src="img/en-uso-mesa-2.jpg" alt="Vaso de Restaurante 75 sobre una mesa TOFI, con una carta al fondo" loading="lazy"><figcaption>Sobremesa en Restaurante 75</figcaption></figure>
         <figure><img src="img/prototipos-2024.jpg" alt="Primeros prototipos TOFI en pino natural, octubre de 2024" loading="lazy"><figcaption>Primeros prototipos, octubre de 2024</figcaption></figure>
       </div>
     </div>
